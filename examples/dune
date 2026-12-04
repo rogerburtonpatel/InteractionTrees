@@ -1,5 +1,6 @@
-(coq.theory
+(rocq.theory
   (name ITreeExamples)
+  (generate_project_file)
   (modules
     IntroductionSolutions
     Nimp
@@ -8,7 +9,7 @@
     ReadmeExample
     ITreePredicatesExample
     MultiThreadedPrinting)
-  (theories ITree)
+  (theories Stdlib ExtLib Coinduction ITree)
 )
 
 ; Extraction is in a separate directory (extraction/) because dune's

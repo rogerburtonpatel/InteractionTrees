@@ -1,3 +1,4 @@
-(coq.theory
+(rocq.theory
  (name ITreeTutorial)
- (theories ITree))
+ (generate_project_file)
+ (theories Stdlib ExtLib Coinduction ITree))

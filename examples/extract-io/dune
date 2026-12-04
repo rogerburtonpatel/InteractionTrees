@@ -1,7 +1,7 @@
-(coq.extraction
+(rocq.extraction
   (prelude IO)
   (extracted_modules io)
-  (theories ITree)
+  (theories Stdlib ExtLib Coinduction ITree)
 )
 
 (tests

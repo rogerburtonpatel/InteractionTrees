@@ -1,18 +1,19 @@
-(lang dune 2.6)
-(using coq 0.2)
-(name coq-itree)
+(lang dune 3.21)
+(using rocq 0.11)
+(name rocq-itree)
 (version dev)
 (maintainers "Li-yao Xia <lysxia@gmail.com>")
 (source (github DeepSpec/InteractionTrees))
 (license MIT)
 
 (package
-  (name coq-itree)
+  (name rocq-itree)
   (synopsis "Library for representing recursive and impure programs with equational reasoning")
   (depends
-    (coq (>= 8.14))
+    (rocq-core (>= 9.1))
+    (rocq-stdlib (>= 9.1))
     (coq-ext-lib (>= 0.11.1))
-    (rocq-coinduction (>= 1.21)))
+    (rocq-coinduction (>= 1.22)))
   (tags ("org:deepspec"))
   (authors
     "Li-yao Xia"
@@ -25,13 +26,14 @@
 )
 
 (package
-  (name coq-itree-extra)
-  (synopsis "Extensions to coq-itree")
+  (name rocq-itree-extra)
+  (synopsis "Extensions to rocq-itree")
   (depends
-    coq
+    (rocq-core (>= 9.1))
+    (rocq-stdlib (>= 9.1))
     coq-ext-lib
-    rocq-coinduction
-    coq-itree)
+    (rocq-coinduction (>= 1.22))
+    (rocq-itree (= :version)))
   (tags ("org:deepspec"))
   (authors
     "Lucas Silver"
