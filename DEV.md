@@ -4,7 +4,7 @@
 
 This project is built using the `dune` build system.
 
-Install dependencies with `opam`.
+Install dependencies with `opam` (or enter the Nix shell with `nix develop`).
 
 ```
 opam install rocq-stdlib rocq-coinduction coq-ext-lib dune
