@@ -38,3 +38,6 @@ build: [
   ]
 ]
 dev-repo: "git+https://github.com/DeepSpec/InteractionTrees.git"
+pin-depends: [
+  ["rocq-coinduction.dev" "git+https://github.com/damien-pous/coinduction.git#master"]
+]

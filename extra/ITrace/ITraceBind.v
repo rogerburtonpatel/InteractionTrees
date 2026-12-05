@@ -582,11 +582,11 @@ Proof.
   - simpobs. destruct (observe b) eqn : Hb.
     + cbn. taul. simpobs. to_mon. 
       rewrite <- itree_eta. 
-      specialize (IHeqitF CIH (Ret r) t1 s ); auto.
+      specialize IHeqitF with (b := Ret r) (t := t1) (s := s); auto.
     + cbn. rewrite Hb. taus. eapply CIH with (s := s).
       step. auto.
     + cbn. rewrite Hb. taul. rewrite <- Hb. 
-      specialize (IHeqitF CIH b t1 s ); auto.
+      specialize IHeqitF with (b := b) (t := t1) (s := s); auto.
       assert (S = S). auto. apply IHeqitF; auto.
 Qed.
 

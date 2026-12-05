@@ -89,7 +89,7 @@ Proof.
   - rewrite <- x0 in Heutt. dependent induction Heutt.
     + simpobs. apply trace_prefix_ret.
     + simpobs. constructor. eapply IHHeutt; eauto.
-  - eapply IHtrace_prefixF. 3: reflexivity. all: eauto. 
+  - eapply IHtrace_prefixF with (t1 := br); eauto. 
     apply simpobs in x. assert (t1 ≈ b2) by now step.
     rewrite x in H. rewrite tau_eutt in H. now step in H.
   - rewrite <- x in Heutt. dependent induction Heutt.
@@ -125,7 +125,7 @@ Lemma trace_prefix_proper_l : forall E R S (b1 b2 : itrace E R) (b : itrace E S)
 Proof.
   intros E R S. icoinduction c CIH. intros b1 b2 b Heutt Hbp.
   step in Heutt. step in Hbp.
-  dependent induction Heutt.
+  move b after Heutt. dependent induction Heutt.
   - simpobs. constructor.
   - simpobs. clear x0 x.
     destruct (observe b) eqn : Heqb.
@@ -135,9 +135,9 @@ Proof.
         step in H. cbn in *. dependent induction H.
         ++ simpobs. apply trace_prefix_ret.
         ++ simpobs. constructor. eapply IHeqitF; eauto.
-      * eapply IHtrace_prefixF. 5: reflexivity. all: auto.
-        apply simpobs in x. assert (m1 ≈ m2); auto.
-        rewrite x in H. rewrite tau_eutt in H. auto.
+      * apply simpobs in x. assert (Hm : m1 ≈ m2) by auto.
+        rewrite x in Hm. rewrite tau_eutt in Hm.
+        eapply IHtrace_prefixF with (m1 := br) (r := r); eauto.
     + constructor. eapply CIH; eauto. eapply trace_prefix_tau_inv; eauto.
     + constructor. clear Heqb. inv Hbp. dependent induction H0.
       * apply simpobs in x0. assert (m1 ≈ m2); auto.
@@ -149,7 +149,7 @@ Proof.
            sinv x0; [|easy]. apply simpobs in x, H2. 
             rewrite x, H2, tau_eutt in H0.
             now rewrite <- H0, H2. 
-      * eapply IHtrace_prefixF. 4: reflexivity. all: auto.
+      * eapply IHtrace_prefixF with (m1 := br); auto.
         assert (m1 ≈ m2); auto. apply simpobs in x.
         rewrite x in H. rewrite tau_eutt in H. auto.
       * assert (m1 ≈ m2); auto. apply simpobs in x.
@@ -180,7 +180,7 @@ Proof.
         dependent induction  Heutt.
         ++ simpobs. apply trace_prefix_ret.
         ++ simpobs. constructor. eapply IHHeutt; eauto.
-      * eapply IHtrace_prefixF. 4: reflexivity. all: auto.
+      * eapply IHtrace_prefixF with (t1 := br); auto.
         assert (t1 ≈ b2) by now step. 
         apply simpobs in x. rewrite x in H. rewrite tau_eutt in H. now step in H.
     + constructor. eapply IHHeutt; eauto. unstep. eapply trace_prefix_tau_inv; eauto.
@@ -223,7 +223,7 @@ Proof.
   intros E S R m1 m2 REL r X e k H1 CIH.
   step in REL.
   dependent induction H1.
-  - eapply IHtrace_prefixF. 4: reflexivity. all: auto.
+  - eapply IHtrace_prefixF with (m1 := bs); auto.
     rewrite <- x in REL.
     assert (Tau bs ≈ m2) by now step. 
     rewrite tau_eutt in H. now step in H.

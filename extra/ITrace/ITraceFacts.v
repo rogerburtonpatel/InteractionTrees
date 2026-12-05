@@ -618,13 +618,14 @@ Proof.
     + rewrite <- x.
       specialize (itree_eta t) as Ht. rewrite <- x in Ht.
       eapply refine_set_eq_to_eutt_vis_aux; eauto.
-    + rewrite <- x. constructor; auto. eapply IHHbt1; eauto.
+    + rewrite <- x. constructor; auto.
       assert (t0 ≈ t).
       {
         specialize (itree_eta t) as Ht. rewrite <- x in Ht. rewrite Ht.
         rewrite tau_eutt. reflexivity.
       }
-      setoid_rewrite H0. auto.
+      assert (forall b, b ⊑ t0 <-> b ⊑ t2) by (setoid_rewrite H0; auto).
+      eapply IHHbt1; eauto.
   (*Vis Ret*)
   - exfalso.
     assert (Ret r ⊑ t2).
@@ -647,13 +648,14 @@ Proof.
     + rewrite <- x.
       specialize (itree_eta t) as Ht. rewrite <- x in Ht.
       eapply refine_set_eq_to_eutt_vis_aux; eauto.
-    + rewrite <- x. constructor; auto. eapply IHHbt2; eauto.
+    + rewrite <- x. constructor; auto.
       assert (t2 ≈ t).
       {
         specialize (itree_eta t) as Ht. rewrite <- x in Ht. rewrite Ht.
         rewrite tau_eutt. reflexivity.
       }
-      setoid_rewrite H0. auto.
+      assert (forall b, b ⊑ t1 <-> b ⊑ t2) by (setoid_rewrite H0; auto).
+      eapply IHHbt2; eauto.
   (*Vis Vis*)
     - eapply refine_set_eq_to_eutt_vis_aux; eauto.
 Qed.
