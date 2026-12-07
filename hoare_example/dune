@@ -1,0 +1,4 @@
+(rocq.theory
+ (name hoare)
+ (generate_project_file)
+ (theories Stdlib ExtLib Coinduction ITree ITree.Extra))

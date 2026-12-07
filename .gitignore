@@ -33,9 +33,7 @@ deps.dot
 .coqdeps.d
 Makefile.coq
 Makefile.coq.conf
-# /_CoqProject
-examples/_CoqProject
-tutorial/_CoqProject
+_RocqProject
 _CoqPath
 lib/
 html/

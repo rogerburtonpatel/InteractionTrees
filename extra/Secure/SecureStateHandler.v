@@ -312,6 +312,7 @@ Lemma interp_eqit_secure_state : forall (R1 R2 : Type) (RR : R1 -> R2 -> Prop) (
     state_eqit_secure true true RR (interp_state handler t1) (interp_state handler t2).
 Proof.
   intros R1 R2 RR. coinduction c CIH. intros t1 t2 Ht s1 s2 Hs. step in Ht.
+  pose proof diverge_with_respectful_handler as DWRH.
   genobs t1 ot1. genobs t2 ot2.
   hinduction Ht before l; intros; use_simpobs.
   - rewrite Heqot1. rewrite Heqot2. rewrite 2 interp_state_ret. eret.
@@ -364,11 +365,11 @@ Proof.
     pose proof Hhandler as Hhandler'. specialize (Hhandler' _ e). inv Hhandler'; try contradiction; try contra_size.
     step. eapply eqit_secure_silent_diverge.
     + eapply diverges_with_bind; eauto.
-    + step. constructor. eapply diverge_with_respectful_handler; eauto. eapply diverges_secure_equiv_halt_r; eauto.
+    + step. constructor. eapply DWRH; eauto. eapply diverges_secure_equiv_halt_r; eauto.
   - rewrite Heqot1. rewrite interp_state_tau. rewrite Heqot2. rewrite interp_state_vis.
     pose proof Hhandler as Hhandler'. specialize (Hhandler' _ e). inv Hhandler'; try contradiction; try contra_size.
     step. eapply eqit_secure_silent_diverge.
-    + step. constructor. eapply diverge_with_respectful_handler; eauto. eapply diverges_secure_equiv_halt_l; eauto.
+    + step. constructor. eapply DWRH; eauto. eapply diverges_secure_equiv_halt_l; eauto.
     + eapply diverges_with_bind; eauto.
   - rewrite Heqot1. rewrite Heqot2. rewrite 2 interp_state_vis.
     pose proof Hhandler as Hhandler'. pose proof Hhandler as Hhandler''.
@@ -377,7 +378,7 @@ Proof.
      step. eapply eqit_secure_silent_diverge.
       - eapply diverges_with_bind; eauto.
       - specialize (FINCHECK s2). induction FINCHECK.
-        + rewrite bind_ret_l. step. constructor. cbn. eapply diverge_with_respectful_handler; eauto. eapply diverges_secure_equiv_halt_r; eauto. apply H.
+        + rewrite bind_ret_l. step. constructor. cbn. eapply DWRH; eauto. eapply diverges_secure_equiv_halt_r; eauto. apply H.
         + rewrite bind_tau. step. constructor. eapply IHFINCHECK; eauto.
         + rewrite bind_vis. step. constructor; auto. intros. eapply H1; eauto. destruct H2; auto. }
         { specialize (Hhandler' _ e1). inv Hhandler'; try contradiction; try contra_size.
@@ -391,7 +392,7 @@ Proof.
     { inv Hhandler''; try contradiction; try contra_size. 
      step. eapply eqit_secure_silent_diverge.
       - specialize (FINCHECK s1). induction FINCHECK.
-        + rewrite bind_ret_l. step. constructor. cbn. eapply diverge_with_respectful_handler; eauto. eapply diverges_secure_equiv_halt_l; eauto.  apply H.
+        + rewrite bind_ret_l. step. constructor. cbn. eapply DWRH; eauto. eapply diverges_secure_equiv_halt_l; eauto.  apply H.
         + rewrite bind_tau. step. constructor. eapply IHFINCHECK; eauto.
         + rewrite bind_vis. step. constructor; auto. intros. eapply H1; eauto. destruct H2; auto.
       - eapply diverges_with_bind; eauto.   

@@ -1,5 +1,10 @@
 (include_subdirs qualified)
 
-(coq.theory
+(rocq.theory
  (name ITree)
- (package coq-itree))
+ (package rocq-itree)
+ (generate_project_file)
+ (rocqdoc_flags
+  (:standard -t "Interaction Trees" --toc --toc-depth 2 --index indexpage
+   --no-lib-name --parse-comments))
+ (theories Stdlib ExtLib Coinduction))

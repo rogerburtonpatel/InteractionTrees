@@ -1,7 +1,7 @@
-(coq.extraction
+(rocq.extraction
   (prelude ExtractThreadsExample)
   (extracted_modules MultiThreadedPrinting)
-  (theories ITree ITreeExamples)
+  (theories Stdlib ExtLib Coinduction ITree ITreeExamples)
 )
 
 (tests

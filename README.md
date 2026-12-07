@@ -29,7 +29,7 @@ if you have any questions.
 ### Via opam
 
 ```
-opam install coq-itree
+opam install rocq-itree
 ```
 
 ### Dependencies
@@ -38,7 +38,7 @@ opam install coq-itree
 - [rocq-coinduction](https://github.com/damien-pous/coinduction)
 - [coq-ext-lib](https://github.com/coq-community/coq-ext-lib)
 
-See [`coq-itree.opam`](./coq-itree.opam) for version details.
+See [`rocq-itree.opam`](./rocq-itree.opam) for version details.
 
 ## Axioms
 
