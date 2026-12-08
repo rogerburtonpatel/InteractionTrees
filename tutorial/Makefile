@@ -15,3 +15,4 @@ _CoqProject:
 
 clean: clean-coq
 	rm -f _CoqProject
+	rm -f imp_test.ml imp_test.mli imp_test.cmi imp_test.cmx imp_test.o imp_test.native

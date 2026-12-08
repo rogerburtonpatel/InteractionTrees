@@ -1,5 +1,5 @@
 # THIS IS AN AUTOMATICALLY GENERATED FILE
-# PLEASE EDIT _CoqConfig INSTEAD
+# PLEASE EDIT _CoqProject.itree OR _CoqProject.extra INSTEAD
 
 -Q theories ITree
 

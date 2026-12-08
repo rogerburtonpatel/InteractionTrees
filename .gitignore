@@ -59,3 +59,4 @@ rocq_mcp_cache_85046_.v
 .Makefile.d
 Makefile.conf
 Makefile
+.rocq-version

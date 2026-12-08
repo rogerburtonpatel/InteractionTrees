@@ -1,16 +1,35 @@
 # Shared make commands
 
-.PHONY: coq clean-coq html
+.PHONY: coq clean-coq html FORCE
+
+# Rocq >= 9.0 ships `rocq makefile`; fall back to `coq_makefile` otherwise.
+ROCQ ?= rocq
+ifneq ($(shell command -v $(ROCQ) 2>/dev/null),)
+COQMAKEFILE ?= $(ROCQ) makefile
+ROCQ_VERSION := $(shell $(ROCQ) --print-version 2>/dev/null)
+else
+COQMAKEFILE ?= coq_makefile
+ROCQ_VERSION := $(shell coqc --print-version 2>/dev/null)
+endif
 
 coq: Makefile.coq
 	$(MAKE) -f Makefile.coq
 
-clean-coq: _CoqProject
-	if [ -e Makefile.coq ] ; then $(MAKE) -f Makefile.coq cleanall ; fi
-	$(RM) Makefile.coq Makefile.coq.conf
+clean-coq: Makefile.coq
+	$(MAKE) -f Makefile.coq cleanall
+	$(RM) Makefile.coq Makefile.coq.conf .rocq-version
+# Some versioning magic to get the right makefile every time
+.rocq-version: FORCE
+	@ if ! echo '$(ROCQ_VERSION)' | cmp -s - $@ ; then \
+	    if [ -e Makefile.coq ] ; then \
+	      echo "# Rocq version changed to $(ROCQ_VERSION): cleaning old build" ; \
+	      $(MAKE) -f Makefile.coq cleanall ; \
+	    fi ; \
+	    echo '$(ROCQ_VERSION)' > $@ ; \
+	  fi
 
-Makefile.coq: _CoqProject
-	coq_makefile -f $< -o $@
+Makefile.coq: _CoqProject .rocq-version
+	$(COQMAKEFILE) -f $< -o $@
 
 ## coqdoc -------------------------------------------------
 COQDOCEXTRAFLAGS:= \
